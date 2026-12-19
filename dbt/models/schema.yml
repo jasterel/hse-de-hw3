@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: product_history_summary
+    description: Первая цена и количество исторических версий товара
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+  - name: product_price
+    description: Одна строка на товар актуального каталога
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+      - name: product_name
+        data_tests: [not_null]
+      - name: first_price
+        data_tests: [not_null]
+      - name: current_price
+        data_tests: [not_null]
+      - name: version_count
+        data_tests: [not_null]
+      - name: change_direction
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['increased','decreased','unchanged']

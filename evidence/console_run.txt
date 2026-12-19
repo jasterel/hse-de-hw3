@@ -1,0 +1,585 @@
+BEGIN
+
+TRUNCATE TABLE
+
+COPY 2
+
+COPY 2
+
+COMMIT
+
+ Container hse_hw3-postgres-1  Running
+
+20:15:10  Running with dbt=1.9.8
+
+20:15:10  Registered adapter: postgres=1.9.1
+
+20:15:10  Found 2 models, 14 data tests, 2 sources, 435 macros
+
+20:15:10  
+
+20:15:10  Concurrency: 2 threads (target='dev')
+
+20:15:10  
+
+20:15:10  1 of 16 START test current_history ............................................. [RUN]
+
+20:15:10  2 of 16 START test history_intervals ........................................... [RUN]
+
+20:15:10  1 of 16 PASS current_history ................................................... [PASS in 0.03s]
+
+20:15:10  2 of 16 PASS history_intervals ................................................. [PASS in 0.03s]
+
+20:15:10  3 of 16 START sql view model dm.product_history_summary ........................ [RUN]
+
+20:15:10  3 of 16 OK created sql view model dm.product_history_summary ................... [CREATE VIEW in 0.05s]
+
+20:15:10  4 of 16 START test not_null_product_history_summary_product_id ................. [RUN]
+
+20:15:10  5 of 16 START test unique_product_history_summary_product_id ................... [RUN]
+
+20:15:10  4 of 16 PASS not_null_product_history_summary_product_id ....................... [PASS in 0.06s]
+
+20:15:10  5 of 16 PASS unique_product_history_summary_product_id ......................... [PASS in 0.05s]
+
+20:15:10  6 of 16 START sql incremental model dm.product_price ........................... [RUN]
+
+20:15:10  6 of 16 OK created sql incremental model dm.product_price ...................... [SELECT 2 in 0.05s]
+
+20:15:10  7 of 16 START test accepted_values_product_price_change_direction__increased__decreased__unchanged  [RUN]
+
+20:15:10  8 of 16 START test not_null_product_price_change_direction ..................... [RUN]
+
+20:15:11  8 of 16 PASS not_null_product_price_change_direction ........................... [PASS in 0.02s]
+
+20:15:11  9 of 16 START test not_null_product_price_current_price ........................ [RUN]
+
+20:15:11  7 of 16 PASS accepted_values_product_price_change_direction__increased__decreased__unchanged  [PASS in 0.03s]
+
+20:15:11  10 of 16 START test not_null_product_price_first_price ......................... [RUN]
+
+20:15:11  10 of 16 PASS not_null_product_price_first_price ............................... [PASS in 0.02s]
+
+20:15:11  11 of 16 START test not_null_product_price_product_id .......................... [RUN]
+
+20:15:11  9 of 16 PASS not_null_product_price_current_price .............................. [PASS in 0.02s]
+
+20:15:11  12 of 16 START test not_null_product_price_product_name ........................ [RUN]
+
+20:15:11  11 of 16 PASS not_null_product_price_product_id ................................ [PASS in 0.02s]
+
+20:15:11  13 of 16 START test not_null_product_price_version_count ....................... [RUN]
+
+20:15:11  12 of 16 PASS not_null_product_price_product_name .............................. [PASS in 0.02s]
+
+20:15:11  14 of 16 START test positive_values ............................................ [RUN]
+
+20:15:11  13 of 16 PASS not_null_product_price_version_count ............................. [PASS in 0.02s]
+
+20:15:11  15 of 16 START test reconcile_prices ........................................... [RUN]
+
+20:15:11  14 of 16 PASS positive_values .................................................. [PASS in 0.02s]
+
+20:15:11  16 of 16 START test unique_product_price_product_id ............................ [RUN]
+
+20:15:11  16 of 16 PASS unique_product_price_product_id .................................. [PASS in 0.01s]
+
+20:15:11  15 of 16 PASS reconcile_prices ................................................. [PASS in 0.02s]
+
+20:15:11  
+
+20:15:11  Finished running 1 incremental model, 14 data tests, 1 view model in 0 hours 0 minutes and 0.36 seconds (0.36s).
+
+20:15:11  
+
+20:15:11  Completed successfully
+
+20:15:11  
+
+20:15:11  Done. PASS=16 WARN=0 ERROR=0 SKIP=0 TOTAL=16
+
+Pager usage is off.
+
+ table_schema |       table_name        | table_type 
+
+\--------------+-------------------------+------------
+
+ dm           | product_history_summary | VIEW
+
+ dm           | product_price           | BASE TABLE
+
+(2 rows)
+
+
+
+ product_id | product_name | product_label | updated_at | first_price | current_price | price_delta | version_count | change_direction |         refreshed_at          
+
+\------------+--------------+---------------+------------+-------------+---------------+-------------+---------------+------------------+-------------------------------
+
+          1 | Keyboard     | 1 — Keyboard  | 2026-12-01 |     1000.00 |       1000.00 |        0.00 |             1 | unchanged        | 2026-12-19 20:15:10.952991+00
+
+          2 | Mouse        | 2 — Mouse     | 2026-12-01 |      500.00 |        500.00 |        0.00 |             1 | unchanged        | 2026-12-19 20:15:10.952991+00
+
+(2 rows)
+
+
+
+ products | unique_keys | avg_current_price | changed_products | versions 
+
+\----------+-------------+-------------------+------------------+----------
+
+        2 |           2 |            750.00 |                0 |        2
+
+(1 row)
+
+
+
+ change_direction | products | avg_price | versions 
+
+\------------------+----------+-----------+----------
+
+ unchanged        |        2 |    750.00 |        2
+
+(1 row)
+
+
+
+BEGIN
+
+TRUNCATE TABLE
+
+COPY 3
+
+COPY 4
+
+COMMIT
+
+ Container hse_hw3-postgres-1  Running
+
+20:15:13  Running with dbt=1.9.8
+
+20:15:13  Registered adapter: postgres=1.9.1
+
+20:15:13  Found 2 models, 14 data tests, 2 sources, 435 macros
+
+20:15:13  
+
+20:15:13  Concurrency: 2 threads (target='dev')
+
+20:15:13  
+
+20:15:13  1 of 16 START test current_history ............................................. [RUN]
+
+20:15:13  2 of 16 START test history_intervals ........................................... [RUN]
+
+20:15:13  2 of 16 PASS history_intervals ................................................. [PASS in 0.03s]
+
+20:15:13  1 of 16 PASS current_history ................................................... [PASS in 0.03s]
+
+20:15:13  3 of 16 START sql view model dm.product_history_summary ........................ [RUN]
+
+20:15:13  3 of 16 OK created sql view model dm.product_history_summary ................... [CREATE VIEW in 0.05s]
+
+20:15:13  4 of 16 START test not_null_product_history_summary_product_id ................. [RUN]
+
+20:15:13  5 of 16 START test unique_product_history_summary_product_id ................... [RUN]
+
+20:15:13  4 of 16 PASS not_null_product_history_summary_product_id ....................... [PASS in 0.06s]
+
+20:15:13  5 of 16 PASS unique_product_history_summary_product_id ......................... [PASS in 0.05s]
+
+20:15:13  6 of 16 START sql incremental model dm.product_price ........................... [RUN]
+
+20:15:13  6 of 16 OK created sql incremental model dm.product_price ...................... [INSERT 0 2 in 0.06s]
+
+20:15:13  7 of 16 START test accepted_values_product_price_change_direction__increased__decreased__unchanged  [RUN]
+
+20:15:13  8 of 16 START test not_null_product_price_change_direction ..................... [RUN]
+
+20:15:13  7 of 16 PASS accepted_values_product_price_change_direction__increased__decreased__unchanged  [PASS in 0.02s]
+
+20:15:13  9 of 16 START test not_null_product_price_current_price ........................ [RUN]
+
+20:15:13  8 of 16 PASS not_null_product_price_change_direction ........................... [PASS in 0.02s]
+
+20:15:13  10 of 16 START test not_null_product_price_first_price ......................... [RUN]
+
+20:15:13  9 of 16 PASS not_null_product_price_current_price .............................. [PASS in 0.02s]
+
+20:15:13  10 of 16 PASS not_null_product_price_first_price ............................... [PASS in 0.01s]
+
+20:15:13  12 of 16 START test not_null_product_price_product_name ........................ [RUN]
+
+20:15:13  11 of 16 START test not_null_product_price_product_id .......................... [RUN]
+
+20:15:13  12 of 16 PASS not_null_product_price_product_name .............................. [PASS in 0.02s]
+
+20:15:13  13 of 16 START test not_null_product_price_version_count ....................... [RUN]
+
+20:15:13  11 of 16 PASS not_null_product_price_product_id ................................ [PASS in 0.02s]
+
+20:15:13  14 of 16 START test positive_values ............................................ [RUN]
+
+20:15:13  13 of 16 PASS not_null_product_price_version_count ............................. [PASS in 0.02s]
+
+20:15:13  15 of 16 START test reconcile_prices ........................................... [RUN]
+
+20:15:13  14 of 16 PASS positive_values .................................................. [PASS in 0.02s]
+
+20:15:13  16 of 16 START test unique_product_price_product_id ............................ [RUN]
+
+20:15:13  15 of 16 PASS reconcile_prices ................................................. [PASS in 0.02s]
+
+20:15:13  16 of 16 PASS unique_product_price_product_id .................................. [PASS in 0.01s]
+
+20:15:14  
+
+20:15:14  Finished running 1 incremental model, 14 data tests, 1 view model in 0 hours 0 minutes and 0.37 seconds (0.37s).
+
+20:15:14  
+
+20:15:14  Completed successfully
+
+20:15:14  
+
+20:15:14  Done. PASS=16 WARN=0 ERROR=0 SKIP=0 TOTAL=16
+
+Pager usage is off.
+
+ table_schema |       table_name        | table_type 
+
+\--------------+-------------------------+------------
+
+ dm           | product_history_summary | VIEW
+
+ dm           | product_price           | BASE TABLE
+
+(2 rows)
+
+
+
+ product_id | product_name | product_label | updated_at | first_price | current_price | price_delta | version_count | change_direction |         refreshed_at          
+
+\------------+--------------+---------------+------------+-------------+---------------+-------------+---------------+------------------+-------------------------------
+
+          1 | Keyboard     | 1 — Keyboard  | 2026-12-02 |     1000.00 |       1200.00 |      200.00 |             2 | increased        | 2026-12-19 20:15:13.863971+00
+
+          2 | Mouse        | 2 — Mouse     | 2026-12-01 |      500.00 |        500.00 |        0.00 |             1 | unchanged        | 2026-12-19 20:15:10.952991+00
+
+          3 | Monitor      | 3 — Monitor   | 2026-12-02 |     9000.00 |       9000.00 |        0.00 |             1 | unchanged        | 2026-12-19 20:15:13.863971+00
+
+(3 rows)
+
+
+
+ products | unique_keys | avg_current_price | changed_products | versions 
+
+\----------+-------------+-------------------+------------------+----------
+
+        3 |           3 |           3566.67 |                1 |        4
+
+(1 row)
+
+
+
+ change_direction | products | avg_price | versions 
+
+\------------------+----------+-----------+----------
+
+ increased        |        1 |   1200.00 |        2
+
+ unchanged        |        2 |   4750.00 |        2
+
+(2 rows)
+
+
+
+BEGIN
+
+TRUNCATE TABLE
+
+COPY 3
+
+COPY 4
+
+COMMIT
+
+ Container hse_hw3-postgres-1  Running
+
+20:15:16  Running with dbt=1.9.8
+
+20:15:16  Registered adapter: postgres=1.9.1
+
+20:15:16  Found 2 models, 14 data tests, 2 sources, 435 macros
+
+20:15:16  
+
+20:15:16  Concurrency: 2 threads (target='dev')
+
+20:15:16  
+
+20:15:16  1 of 16 START test current_history ............................................. [RUN]
+
+20:15:16  2 of 16 START test history_intervals ........................................... [RUN]
+
+20:15:16  1 of 16 PASS current_history ................................................... [PASS in 0.03s]
+
+20:15:16  2 of 16 PASS history_intervals ................................................. [PASS in 0.03s]
+
+20:15:16  3 of 16 START sql view model dm.product_history_summary ........................ [RUN]
+
+20:15:16  3 of 16 OK created sql view model dm.product_history_summary ................... [CREATE VIEW in 0.05s]
+
+20:15:16  4 of 16 START test not_null_product_history_summary_product_id ................. [RUN]
+
+20:15:16  5 of 16 START test unique_product_history_summary_product_id ................... [RUN]
+
+20:15:16  5 of 16 PASS unique_product_history_summary_product_id ......................... [PASS in 0.05s]
+
+20:15:16  4 of 16 PASS not_null_product_history_summary_product_id ....................... [PASS in 0.05s]
+
+20:15:16  6 of 16 START sql incremental model dm.product_price ........................... [RUN]
+
+20:15:16  6 of 16 OK created sql incremental model dm.product_price ...................... [INSERT 0 0 in 0.06s]
+
+20:15:16  7 of 16 START test accepted_values_product_price_change_direction__increased__decreased__unchanged  [RUN]
+
+20:15:16  8 of 16 START test not_null_product_price_change_direction ..................... [RUN]
+
+20:15:16  7 of 16 PASS accepted_values_product_price_change_direction__increased__decreased__unchanged  [PASS in 0.02s]
+
+20:15:16  9 of 16 START test not_null_product_price_current_price ........................ [RUN]
+
+20:15:16  8 of 16 PASS not_null_product_price_change_direction ........................... [PASS in 0.02s]
+
+20:15:16  10 of 16 START test not_null_product_price_first_price ......................... [RUN]
+
+20:15:16  9 of 16 PASS not_null_product_price_current_price .............................. [PASS in 0.02s]
+
+20:15:16  11 of 16 START test not_null_product_price_product_id .......................... [RUN]
+
+20:15:16  10 of 16 PASS not_null_product_price_first_price ............................... [PASS in 0.01s]
+
+20:15:16  12 of 16 START test not_null_product_price_product_name ........................ [RUN]
+
+20:15:16  12 of 16 PASS not_null_product_price_product_name .............................. [PASS in 0.02s]
+
+20:15:16  11 of 16 PASS not_null_product_price_product_id ................................ [PASS in 0.02s]
+
+20:15:16  14 of 16 START test positive_values ............................................ [RUN]
+
+20:15:16  13 of 16 START test not_null_product_price_version_count ....................... [RUN]
+
+20:15:16  14 of 16 PASS positive_values .................................................. [PASS in 0.02s]
+
+20:15:16  15 of 16 START test reconcile_prices ........................................... [RUN]
+
+20:15:16  13 of 16 PASS not_null_product_price_version_count ............................. [PASS in 0.02s]
+
+20:15:16  16 of 16 START test unique_product_price_product_id ............................ [RUN]
+
+20:15:16  16 of 16 PASS unique_product_price_product_id .................................. [PASS in 0.01s]
+
+20:15:16  15 of 16 PASS reconcile_prices ................................................. [PASS in 0.02s]
+
+20:15:16  
+
+20:15:16  Finished running 1 incremental model, 14 data tests, 1 view model in 0 hours 0 minutes and 0.39 seconds (0.39s).
+
+20:15:17  
+
+20:15:17  Completed successfully
+
+20:15:17  
+
+20:15:17  Done. PASS=16 WARN=0 ERROR=0 SKIP=0 TOTAL=16
+
+Pager usage is off.
+
+ table_schema |       table_name        | table_type 
+
+\--------------+-------------------------+------------
+
+ dm           | product_history_summary | VIEW
+
+ dm           | product_price           | BASE TABLE
+
+(2 rows)
+
+
+
+ product_id | product_name | product_label | updated_at | first_price | current_price | price_delta | version_count | change_direction |         refreshed_at          
+
+\------------+--------------+---------------+------------+-------------+---------------+-------------+---------------+------------------+-------------------------------
+
+          1 | Keyboard     | 1 — Keyboard  | 2026-12-02 |     1000.00 |       1200.00 |      200.00 |             2 | increased        | 2026-12-19 20:15:13.863971+00
+
+          2 | Mouse        | 2 — Mouse     | 2026-12-01 |      500.00 |        500.00 |        0.00 |             1 | unchanged        | 2026-12-19 20:15:10.952991+00
+
+          3 | Monitor      | 3 — Monitor   | 2026-12-02 |     9000.00 |       9000.00 |        0.00 |             1 | unchanged        | 2026-12-19 20:15:13.863971+00
+
+(3 rows)
+
+
+
+ products | unique_keys | avg_current_price | changed_products | versions 
+
+\----------+-------------+-------------------+------------------+----------
+
+        3 |           3 |           3566.67 |                1 |        4
+
+(1 row)
+
+
+
+ change_direction | products | avg_price | versions 
+
+\------------------+----------+-----------+----------
+
+ increased        |        1 |   1200.00 |        2
+
+ unchanged        |        2 |   4750.00 |        2
+
+(2 rows)
+
+
+
+PASS: Keyboard обновлён, Monitor добавлен, Mouse сохранён без перезаписи.
+
+PASS: повтор второго среза не меняет ни данные, ни refreshed_at.
+
+Pager usage is off.
+
+  filter   | products | avg_price | changed_count 
+
+\-----------+----------+-----------+---------------
+
+ all       |        3 |   3566.67 |             1
+
+ increased |        1 |   1200.00 |             1
+
+(2 rows)
+
+
+
+ products | avg_price | changed_count 
+
+\----------+-----------+---------------
+
+        1 |   1200.00 |             1
+
+(1 row)
+
+
+
+Pager usage is off.
+
+Scaled history: copies of the final ODS sample
+
+SELECT 200000
+
+ANALYZE
+
+ benchmark_rows 
+
+\----------------
+
+         200000
+
+(1 row)
+
+
+
+BEFORE: no index
+
+                                                   QUERY PLAN                                                    
+
+\-----------------------------------------------------------------------------------------------------------------
+
+ GroupAggregate  (cost=0.00..3774.02 rows=1 width=44) (actual time=8.033..8.034 rows=1 loops=1)
+
+   Group Key: product_id
+
+   Buffers: local read=1274
+
+   ->  Seq Scan on bench_history  (cost=0.00..3774.00 rows=1 width=17) (actual time=4.328..8.017 rows=2 loops=1)
+
+         Filter: (product_id = 250001)
+
+         Rows Removed by Filter: 199998
+
+         Buffers: local read=1274
+
+ Planning:
+
+   Buffers: shared hit=23
+
+ Planning Time: 0.060 ms
+
+ Execution Time: 8.048 ms
+
+(11 rows)
+
+
+
+SELECT 1
+
+CREATE INDEX
+
+ANALYZE
+
+AFTER: index on (product_id,dbt_valid_from)
+
+                                                                    QUERY PLAN                                                                    
+
+\--------------------------------------------------------------------------------------------------------------------------------------------------
+
+ GroupAggregate  (cost=0.42..10.25 rows=2 width=44) (actual time=0.032..0.032 rows=1 loops=1)
+
+   Group Key: product_id
+
+   Buffers: local hit=1 read=3
+
+   ->  Index Scan using bench_history_product_time on bench_history  (cost=0.42..10.21 rows=2 width=17) (actual time=0.016..0.017 rows=2 loops=1)
+
+         Index Cond: (product_id = 250001)
+
+         Buffers: local hit=1 read=3
+
+ Planning:
+
+   Buffers: shared hit=11, local read=1
+
+ Planning Time: 0.109 ms
+
+ Execution Time: 0.051 ms
+
+(10 rows)
+
+
+
+SELECT 1
+
+ product_id | first_price | version_count 
+
+\------------+-------------+---------------
+
+     250001 |     1000.00 |             2
+
+(1 row)
+
+
+
+DO
+
+PASS: results before/after are identical
+
+До: Seq Scan, Execution Time = 8.048 ms, local hit+read = 1274
+
+После: Index Scan, Execution Time = 0.051 ms, local hit+read = 4
+
+Отношение количества затронутых буферов до/после: 318.50
+
+Отношение времени до/после: 157.80
+
+Время зависит от кеша; эксперимент относится к точечному запросу на масштабированной истории.

@@ -1,0 +1,65 @@
+name: hse_hw3
+x-superset: &superset
+  build: ./superset
+  image: hse-hw3-superset:6.0.0
+  environment:
+    SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+    SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?Create .env}
+    SUPERSET_ADMIN_USERNAME: ${SUPERSET_ADMIN_USERNAME}
+    SUPERSET_ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL}
+    SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD}
+    POSTGRES_DB: ${POSTGRES_DB}
+    POSTGRES_USER: ${POSTGRES_USER}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    BI_READER_PASSWORD: ${BI_READER_PASSWORD}
+  volumes:
+    - ./superset:/app/pythonpath:ro
+    - ./scripts:/app/course_scripts:ro
+  depends_on:
+    postgres: {condition: service_healthy}
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      BI_READER_PASSWORD: ${BI_READER_PASSWORD}
+    ports: ['127.0.0.1:${POSTGRES_PORT:-25432}:5432']
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+      - ./sample_data:/app/sample_data:ro
+      - ./sql:/app/sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  superset:
+    <<: *superset
+    ports: ['127.0.0.1:${SUPERSET_PORT:-13003}:8088']
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8088/health', timeout=5)"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+  superset-init:
+    <<: *superset
+    profiles: [tools]
+    command: [python, /app/pythonpath/init_superset.py]
+  tools:
+    build: .
+    image: hse-hw3-dbt:1.9.8
+    profiles: [tools]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./dbt:/app/dbt
+    depends_on:
+      postgres: {condition: service_healthy}
+volumes:
+  pg_data:

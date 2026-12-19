@@ -1,0 +1,2 @@
+PASS stage_1: products=2, versions=2, average_price=750.00, changed=0
+PASS stage_2: products=3, versions=4, average_price=3566.67, changed=1
